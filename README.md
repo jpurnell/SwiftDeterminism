@@ -17,7 +17,7 @@ forever.*
 import SwiftDeterminism
 
 var rng = SplitMix64(seed: 42)
-let value = Double.random(in: 0...1, using: &rng)   // identical on every run
+let value = rng.unitInterval()   // in [0, 1), identical on every run and toolchain
 ```
 
 ## Why this exists
@@ -78,10 +78,17 @@ and `DeterministicContext`. See [CHANGELOG.md](CHANGELOG.md) for the release his
 scoping table above, because which guarantee applies to which type is the thing worth knowing
 before reaching for one.
 
-**Deliberately excluded**, and not planned:
+**Deliberately excluded**, and not planned (the first with the one amendment noted):
 
 - **Distributions** — normal, uniform, triangular belong in a statistics library; this
-  produces bits
+  produces bits. *Two primitive draws were added on 2026-12-09 despite this exclusion* —
+  `uniform(below:)` (a bounded integer) and `unitInterval()` (a `Double` in `[0, 1)`), both
+  extensions on `RandomNumberGenerator`. The reason is the guarantee, not a change of scope: the
+  standard library's `Int.random(in:using:)` and `Double.random(in:using:)` do not document how
+  they turn a generator's words into a value, so a seed reproduces a stream there only until a
+  toolchain changes its mind, and a reproducible stream needs a draw whose algorithm is fixed.
+  They are bits turned into a number by a written rule, not a distribution; the original
+  reasoning stands for everything else, and normal, triangular and the rest stay excluded.
 - **A CSPRNG wrapper** — `SystemRandomNumberGenerator` already is one, and is correct
 - **A global default generator** — a shared seeded generator makes tests order-dependent, so
   one test's draws shift another's and a suite passes until a test is skipped

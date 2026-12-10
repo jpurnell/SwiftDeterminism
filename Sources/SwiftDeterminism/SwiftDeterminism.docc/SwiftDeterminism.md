@@ -11,7 +11,7 @@ forever.*
 import SwiftDeterminism
 
 var rng = SplitMix64(seed: 42)
-let value = Double.random(in: 0...1, using: &rng)   // identical on every run
+let value = rng.unitInterval()   // in [0, 1), identical on every run and toolchain
 ```
 
 Swift's standard library ships no seeded random number generator.
@@ -62,6 +62,16 @@ simulation and game state. It ships as an ordinary library with no test-framewor
 
 - ``SplitMix64``
 - ``Xoshiro256StarStar``
+
+### Specified draws
+
+The standard library does not document how `Int.random(in:using:)` or `Double.random(in:using:)`
+turn a generator's words into a value, so a seed is not promised to give the same draw there.
+These two are specified word by word.
+
+- ``Swift/RandomNumberGenerator/uniform(below:)-(UInt64)``
+- ``Swift/RandomNumberGenerator/uniform(below:)-(Int)``
+- ``Swift/RandomNumberGenerator/unitInterval()``
 
 ### Time
 
