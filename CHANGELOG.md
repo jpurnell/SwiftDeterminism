@@ -7,7 +7,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Proposed version: **1.4.0** (additive, so a minor bump). Not tagged.
+## [1.4.0] — 2026-12-09
 
 ### Added
 - **`RandomNumberGenerator.uniform(below:)`**, for `UInt64` and `Int` — an integer uniform on
@@ -276,7 +276,8 @@ major version.
 - A global default generator — a shared seeded generator makes tests order-dependent, so a
   suite passes until a test is skipped
 
-[Unreleased]: https://github.com/jpurnell/SwiftDeterminism/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/jpurnell/SwiftDeterminism/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/jpurnell/SwiftDeterminism/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/jpurnell/SwiftDeterminism/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/jpurnell/SwiftDeterminism/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/jpurnell/SwiftDeterminism/releases/tag/v1.1.0

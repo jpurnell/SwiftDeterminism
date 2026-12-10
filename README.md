@@ -68,10 +68,11 @@ verified on Darwin only.
 
 ## Status
 
-**1.1.0 — stable.** The output sequences are part of the public API: changing one is a major
+**1.4.0 — stable.** The output sequences are part of the public API: changing one is a major
 version. Ships `SplitMix64` and `Xoshiro256StarStar` (both checkpointable via `currentState`
 and `Codable`), `WallClock`, `IdentifierSource`, `FormattingEnvironment`, `StableOrdering`,
-and `DeterministicContext`. See [CHANGELOG.md](CHANGELOG.md) for the release history.
+`DeterministicContext`, and two specified draws on any `RandomNumberGenerator`
+(`uniform(below:)` and `unitInterval()`). See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
 **Documentation** is a DocC catalogue in the package —
 `swift package generate-documentation --target SwiftDeterminism`. The landing page carries the
@@ -94,7 +95,7 @@ before reaching for one.
   one test's draws shift another's and a suite passes until a test is skipped
 
 **Verified in CI** on every push: Linux (Swift 6.2 and 6.3) builds and runs the full suite,
-and all five Apple platforms build. Linux is no longer a claim — the 57 tests pass there,
+and all five Apple platforms build. Linux is no longer a claim — the full suite (86 tests at 1.4.0) passes there,
 including the ICU-backed formatting assertions the table above scopes to Darwin. That caveat
 now describes a risk rather than an untested assumption.
 
