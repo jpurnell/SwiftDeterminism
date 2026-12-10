@@ -14,7 +14,7 @@
 ///
 /// ```swift
 /// var rng = Xoshiro256StarStar(seed: 42)
-/// let sample = (0..<1_000).map { _ in Double.random(in: 0...1, using: &rng) }
+/// let sample = (0..<1_000).map { _ in rng.unitInterval() }
 /// ```
 ///
 /// ## Seeding

@@ -5,6 +5,32 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Proposed version: **1.4.0** (additive, so a minor bump). Not tagged.
+
+### Added
+- **`RandomNumberGenerator.uniform(below:)`**, for `UInt64` and `Int` — an integer uniform on
+  `0..<bound`, by rejection sampling on raw 64-bit words: draw a word, discard it if it is below
+  `2^64 mod bound`, otherwise return the word modulo `bound`. No modulo bias, and a power-of-two
+  bound never rejects. A bound of 0 (or a negative `Int`) is a precondition failure.
+- **`RandomNumberGenerator.unitInterval()`** — a `Double` uniform on `[0, 1)`: the top 53 bits of
+  one word times 2^-53. A zero word gives 0; an all-ones word gives `1 - 2^-53`.
+
+  Both work with any `RandomNumberGenerator`, and both are pinned by known-answer tests computed
+  by an independent implementation, plus a scripted generator that reaches the rejection branch
+  on purpose, including a word just below the threshold and one at it.
+
+  **This reverses an exclusion.** The README listed uniform draws under "Deliberately excluded".
+  They are added because the standard library's `Int.random(in:using:)` and
+  `Double.random(in:using:)` do not document how they map words to values, so a seeded stream
+  through them is not promised to survive a toolchain change. Normal, triangular and every other
+  distribution stay excluded.
+
+### Documentation
+- The examples that used `Double.random(in:using:)` now use `unitInterval()`, which is the
+  reproducible choice.
+
 ## [1.3.0] — 2026-09-18
 
 ### Added

@@ -14,7 +14,7 @@
 ///
 /// ```swift
 /// var rng = SplitMix64(seed: 42)
-/// let u = Double.random(in: 0...1, using: &rng)   // identical on every run
+/// let u = rng.unitInterval()   // in [0, 1), identical on every run and toolchain
 /// ```
 ///
 /// ## Why a failing test should use this
